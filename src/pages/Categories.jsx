@@ -93,6 +93,7 @@ export default function CategoriesPage() {
     }
   };
 
+  /* eslint-disable-next-line react-hooks/set-state-in-effect */
   useEffect(() => { fetchCategories(); }, []);
 
   // ─── SAVE (CREATE / UPDATE) ─────────────────────────────────────────────────

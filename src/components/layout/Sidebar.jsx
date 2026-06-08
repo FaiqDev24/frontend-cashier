@@ -53,19 +53,19 @@ const Icons = {
 };
 
 // ─── MENU PER ROLE ────────────────────────────────────────────────────────────
-// Admin: kelola data toko — TIDAK bisa transaksi (backend 403)
+// Admin: kelola data toko — URL prefix /admin
 const adminNavItems = [
-  { to: '/dashboard',    label: 'Dashboard',         Icon: Icons.Dashboard },
-  { to: '/categories',   label: 'Kategori',          Icon: Icons.Categories },
-  { to: '/books',        label: 'Buku',              Icon: Icons.Books },
-  { to: '/transactions', label: 'Riwayat Transaksi', Icon: Icons.Transactions },
+  { to: '/admin/dashboard',    label: 'Dashboard',         Icon: Icons.Dashboard },
+  { to: '/admin/categories',   label: 'Kategori',          Icon: Icons.Categories },
+  { to: '/admin/books',        label: 'Buku',              Icon: Icons.Books },
+  { to: '/admin/transactions', label: 'Riwayat Transaksi', Icon: Icons.Transactions },
 ];
 
-// Cashier: hanya bisa bertransaksi — tidak perlu kelola data
+// Cashier: hanya bisa bertransaksi — URL prefix /cashier
 const cashierNavItems = [
-  { to: '/dashboard',        label: 'Dashboard',         Icon: Icons.Dashboard },
-  { to: '/transactions/pos', label: 'Kasir / POS',       Icon: Icons.POS },
-  { to: '/transactions',     label: 'Riwayat Transaksi', Icon: Icons.Transactions },
+  { to: '/cashier/dashboard',      label: 'Dashboard',         Icon: Icons.Dashboard },
+  { to: '/cashier/pos',            label: 'Kasir / POS',       Icon: Icons.POS },
+  { to: '/cashier/transactions',   label: 'Riwayat Transaksi', Icon: Icons.Transactions },
 ];
 
 // ─── ROLE BADGE ───────────────────────────────────────────────────────────────

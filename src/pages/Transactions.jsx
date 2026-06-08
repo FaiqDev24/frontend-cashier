@@ -150,7 +150,7 @@ export default function TransactionsPage() {
                     {/* Tombol lihat invoice — navigate ke /invoice/:transaction_id */}
                     <td className="px-5 py-4 text-right">
                       <button
-                        onClick={() => navigate(`/invoice/${tx.transaction_id}`)}
+                        onClick={() => navigate(`${user?.role === 'admin' ? '/admin' : '/cashier'}/invoice/${tx.transaction_id}`)}
                         className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-blue-600 bg-blue-50 hover:bg-blue-100 rounded-lg transition-colors"
                       >
                         <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">

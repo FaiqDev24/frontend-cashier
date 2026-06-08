@@ -3,25 +3,37 @@
 // Halaman login dengan form email & password.
 //
 // Alur:
-// 1. User isi form → submit
-// 2. POST /login ke backend
-// 3. Jika sukses → simpan token + user ke AuthContext → redirect /dashboard
-// 4. Jika gagal → tampilkan pesan error
+// 1. Cek jika sudah login → redirect ke dashboard sesuai role
+// 2. User isi form → submit
+// 3. POST /login ke backend
+// 4. Jika sukses → simpan token + user ke AuthContext → redirect sesuai role
+// 5. Jika gagal → tampilkan pesan error
 //
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
 import api from '../api/axios';
 
 export default function LoginPage() {
   const navigate = useNavigate();
-  const { login } = useAuth();
+  const { login, isAuthenticated, user } = useAuth();
 
   const [form, setForm] = useState({ email: '', password: '' });
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
+
+  // Guard: jika sudah login, redirect ke dashboard sesuai role
+  useEffect(() => {
+    if (isAuthenticated && user) {
+      if (user.role === 'admin') {
+        navigate('/admin/dashboard', { replace: true });
+      } else if (user.role === 'cashier') {
+        navigate('/cashier/dashboard', { replace: true });
+      }
+    }
+  }, [isAuthenticated, user, navigate]);
 
   const handleChange = (e) => {
     setForm(prev => ({ ...prev, [e.target.name]: e.target.value }));
@@ -45,7 +57,16 @@ export default function LoginPage() {
       // { success: true, message: "...", data: { token, user } }
       const { token, user } = res.data.data;
       login(user, token);
-      navigate('/dashboard');
+      
+      // Redirect based on role dengan prefix URL baru
+      if (user.role === 'admin') {
+        navigate('/admin/dashboard', { replace: true });
+      } else if (user.role === 'cashier') {
+        navigate('/cashier/dashboard', { replace: true });
+      } else {
+        // Fallback jika role tidak dikenal
+        navigate('/', { replace: true });
+      }
     } catch (err) {
       // Tampilkan pesan error dari backend atau generic message
       const msg = err.response?.data?.message || 'Login gagal. Periksa email dan password Anda.';

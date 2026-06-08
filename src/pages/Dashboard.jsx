@@ -124,7 +124,7 @@ export default function DashboardPage() {
 
         {/* Cashier only: Buka Kasir */}
         {isCashier && (
-          <button onClick={() => navigate('/transactions/pos')}
+          <button onClick={() => navigate('/cashier/pos')}
             className="flex items-center gap-3 p-4 bg-blue-600 hover:bg-blue-700 text-white rounded-xl transition-colors text-sm font-medium">
             <svg className="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
@@ -136,7 +136,7 @@ export default function DashboardPage() {
 
         {/* Admin only: Tambah Buku */}
         {isAdmin && (
-          <button onClick={() => navigate('/books')}
+          <button onClick={() => navigate('/admin/books')}
             className="flex items-center gap-3 p-4 bg-blue-600 hover:bg-blue-700 text-white rounded-xl transition-colors text-sm font-medium">
             <svg className="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
@@ -147,7 +147,7 @@ export default function DashboardPage() {
 
         {/* Admin only: Kelola Kategori */}
         {isAdmin && (
-          <button onClick={() => navigate('/categories')}
+          <button onClick={() => navigate('/admin/categories')}
             className="flex items-center gap-3 p-4 bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 rounded-xl transition-colors text-sm font-medium">
             <svg className="w-5 h-5 text-blue-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
@@ -158,7 +158,7 @@ export default function DashboardPage() {
         )}
 
         {/* Semua role: Lihat Riwayat */}
-        <button onClick={() => navigate('/transactions')}
+        <button onClick={() => navigate(isAdmin ? '/admin/transactions' : '/cashier/transactions')}
           className="flex items-center gap-3 p-4 bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 rounded-xl transition-colors text-sm font-medium">
           <svg className="w-5 h-5 text-blue-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
@@ -202,7 +202,7 @@ export default function DashboardPage() {
                   <tr
                     key={tx.transaction_id}
                     className="table-row-hover cursor-pointer"
-                    onClick={() => navigate(`/invoice/${tx.transaction_id}`)}
+                    onClick={() => navigate(`${user?.role === 'admin' ? '/admin' : '/cashier'}/invoice/${tx.transaction_id}`)}
                   >
                     <td className="px-5 py-3.5 font-mono font-medium text-slate-900 text-xs">
                       {generateInvoiceNumber(tx.transaction_id, tx.createdAt)}

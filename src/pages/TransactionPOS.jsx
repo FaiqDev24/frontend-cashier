@@ -133,7 +133,8 @@ export default function TransactionPOSPage() {
       const txId   = txData?.transaction_id;
 
       // Redirect ke invoice, bawa data lengkap via router state
-      navigate(`/invoice/${txId}`, {
+      // Cashier selalu gunakan prefix /cashier
+      navigate(`/cashier/invoice/${txId}`, {
         state: {
           transaction: txData,
           cart,
